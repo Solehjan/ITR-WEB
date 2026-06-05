@@ -1,0 +1,5 @@
+<template>
+  <footer class="footer">
+    <p>Подвал сайта</p>
+  </footer>
+</template>
