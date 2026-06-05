@@ -20,19 +20,19 @@
 </template>
 
 <script setup>
-import { ref, onMounted } from 'vue';
-import api from '../api/index.js';
-import ProductCard from '../components/ProductCard.vue';
+import { onMounted } from 'vue';
+import { storeToRefs } from 'pinia';
+import { useCatalogStore } from '../stores/catalogStore.js'; // Подключаем нужный стор
 
-const products = ref([]);
+// Инициализируем стор
+const catalogStore = useCatalogStore();
 
-onMounted(async () => {
-  try {
-    const response = await api.get('catalog.json');
-    products.value = response.data;
-  } catch (error) {
-    console.error(error);
-  }
+// Достаем массив товаров из стора с сохранением реактивности
+const { products } = storeToRefs(catalogStore);
+
+// При загрузке страницы вызываем метод получения данных из стора
+onMounted(() => {
+  catalogStore.getCatalog();
 });
 </script>
 

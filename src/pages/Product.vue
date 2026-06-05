@@ -22,19 +22,16 @@
 </template>
 
 <script setup>
-import { ref, onMounted } from 'vue';
-import api from '../api/index.js';
-import AppButton from '../components/UI/AppButton.vue';
+import { onMounted } from 'vue';
+import { storeToRefs } from 'pinia';
+import { useProductStore } from '../stores/productStore.js';
+import AppButton from '../components/UI/AppButton.vue'; // Не забываем оставить импорт кнопки
 
-const productInfo = ref(null);
+const productStore = useProductStore();
+const { productInfo } = storeToRefs(productStore);
 
-onMounted(async () => {
-  try {
-    const response = await api.get('product.json');
-    productInfo.value = response.data;
-  } catch (error) {
-    console.error(error);
-  }
+onMounted(() => {
+  productStore.getProduct();
 });
 </script>
 

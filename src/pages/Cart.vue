@@ -1,18 +1,17 @@
 <script setup>
-import { ref, onMounted } from 'vue';
-import api from '../api/index.js'; // Подключаем наш axios
+import { onMounted } from 'vue';
+import { storeToRefs } from 'pinia'; // Позволяет доставать переменные из стора без потери реактивности
+import { useCartStore } from '../stores/cartStore.js'; // Подключаем стор
 
-// Создаем переменную для хранения товаров корзины
-const cartItems = ref([]);
+// Инициализируем стор
+const cartStore = useCartStore();
 
-// Делаем запрос к cart.json при загрузке страницы
-onMounted(async () => {
-  try {
-    const response = await api.get('cart.json');
-    cartItems.value = response.data; // Сохраняем полученные данные
-  } catch (error) {
-    console.error('Ошибка при загрузке корзины:', error);
-  }
+// Достаем массив товаров из стора
+const { cartItems } = storeToRefs(cartStore);
+
+// При загрузке компонента вызываем метод из стора
+onMounted(() => {
+  cartStore.getCart();
 });
 </script>
 
@@ -34,7 +33,7 @@ onMounted(async () => {
             <p>Size: {{ item.size }}</p>
             <p>Quantity: <input type="number" :value="item.qty" class="cart-item__qty"></p>
           </div>
-          <button class="cart-item__remove">✖</button>
+          <button class="cart-item__remove" @click="cartStore.removeCartItem(item.id)">✖</button>
         </div>
         <div class="cart-actions">
           <button class="cart-actions__btn">CLEAR SHOPPING CART</button>

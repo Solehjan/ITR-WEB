@@ -35,18 +35,18 @@
 </template>
 
 <script setup>
-import { ref, onMounted } from 'vue';
-import api from '../api/index.js';
+import { onMounted } from 'vue';
+import { storeToRefs } from 'pinia';
+import { useUserStore } from '../stores/userStore.js';
 
-const perks = ref([]);
+const userStore = useUserStore();
 
-onMounted(async () => {
-  try {
-    const response = await api.get('registration.json');
-    perks.value = response.data;
-  } catch (error) {
-    console.error(error);
-  }
+// Достаем массив преимуществ (perks) из стора
+const { perks } = storeToRefs(userStore);
+
+onMounted(() => {
+  // Вызываем метод получения преимуществ
+  userStore.getRegistrationPerks();
 });
 </script>
 
