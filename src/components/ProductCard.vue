@@ -1,5 +1,5 @@
 <template>
-  <article class="product-card">
+  <router-link to="/product" class="product-card">
     <div class="product-card__img-wrap">
       <div class="product-card__img-placeholder">Фото товара</div>
     </div>
@@ -9,7 +9,7 @@
       <p class="product-card__desc">{{ desc }}</p>
       <p class="product-card__price">${{ price }}</p>
     </div>
-  </article>
+  </router-link>
 </template>
 
 <script setup>
@@ -65,5 +65,10 @@ defineProps({
     font-weight: 700;
     color: #f16d7f;
   }
+}
+.product-card {
+  /* ... твои предыдущие стили ... */
+  text-decoration: none; /* Убираем подчеркивание */
+  color: inherit; /* Наследуем цвет текста */
 }
 </style>

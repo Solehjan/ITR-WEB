@@ -1,20 +1,17 @@
 <template>
-  <!-- Блок 'header' -->
   <header class="header">
-    
-    <!-- Элемент 'header__left' -->
     <div class="header__left">
-      <div class="header__logo">Brand</div>
+      <router-link to="/" class="header__logo">Brand</router-link>
       <div class="header__icon">Поиск</div>
     </div>
 
-    <!-- Элемент 'header__right' -->
     <div class="header__right">
+      <router-link to="/catalog" class="header__link">Каталог</router-link>
+      
       <div class="header__icon">Меню</div>
       <div class="header__icon">Профиль</div>
       <div class="header__icon">Корзина</div>
     </div>
-
   </header>
 </template>
 
@@ -47,5 +44,14 @@
   &__icon {
     cursor: pointer;         /* Чтобы при наведении курсор менялся на "палец" */
   }
+}
+.header__logo, .header__link {
+  text-decoration: none;
+  color: #f16d7f;
+}
+
+.header__link {
+  color: #ffffff; /* Делаем ссылку на каталог белой */
+  font-weight: bold;
 }
 </style>

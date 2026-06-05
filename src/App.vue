@@ -1,7 +1,7 @@
 <template>
   <div class="app-layout">
     <Header />
-    <Main />
+    <router-view />
     <Footer />
   </div>
 </template>
@@ -10,7 +10,7 @@
 // Подключаем созданные файлы
 import Header from './templates/Header.vue';
 import Footer from './templates/Footer.vue';
-import Main from './pages/Main.vue';
+
 </script>
 
 <style lang="scss">
