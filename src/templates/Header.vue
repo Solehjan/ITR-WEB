@@ -7,10 +7,9 @@
 
     <div class="header__right">
       <router-link to="/catalog" class="header__link">Каталог</router-link>
-      
       <div class="header__icon">Меню</div>
-      <div class="header__icon">Профиль</div>
-      <div class="header__icon">Корзина</div>
+      <router-link to="/registration" class="header__link">Профиль</router-link>
+      <router-link to="/cart" class="header__link">Корзина</router-link>
     </div>
   </header>
 </template>
