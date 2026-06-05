@@ -58,37 +58,18 @@
 
       <div class="featured__grid">
         <ProductCard 
-          title="ELLERY X M'O CAPSULE" 
-          desc="Known for her sculptural takes on traditional tailoring, Australian arbiter of cool Kym Ellery teams up with Moda Operandi." 
-          :price="52.00" 
-        />
-        <ProductCard 
-          title="ELLERY X M'O CAPSULE" 
-          desc="Known for her sculptural takes on traditional tailoring, Australian arbiter of cool Kym Ellery teams up with Moda Operandi." 
-          :price="52.00" 
-        />
-        <ProductCard 
-          title="ELLERY X M'O CAPSULE" 
-          desc="Known for her sculptural takes on traditional tailoring, Australian arbiter of cool Kym Ellery teams up with Moda Operandi." 
-          :price="52.00" 
-        />
-        <ProductCard 
-          title="ELLERY X M'O CAPSULE" 
-          desc="Known for her sculptural takes on traditional tailoring, Australian arbiter of cool Kym Ellery teams up with Moda Operandi." 
-          :price="52.00" 
-        />
-        <ProductCard 
-          title="ELLERY X M'O CAPSULE" 
-          desc="Known for her sculptural takes on traditional tailoring, Australian arbiter of cool Kym Ellery teams up with Moda Operandi." 
-          :price="52.00" 
-        />
-        <ProductCard 
-          title="ELLERY X M'O CAPSULE" 
-          desc="Known for her sculptural takes on traditional tailoring, Australian arbiter of cool Kym Ellery teams up with Moda Operandi." 
-          :price="52.00" 
+          v-for="item in products" 
+          :key="item.id"
+          :title="item.title" 
+          :desc="item.desc" 
+          :price="item.price" 
         />
       </div>
 
+
+
+
+      
       <div class="featured__actions">
         <AppButton>Browse All Product</AppButton>
       </div>
@@ -129,9 +110,23 @@
 </template>
 
 <script setup>
+import { ref, onMounted } from 'vue';
+import api from '../api/index.js'; // Подключаем наш axios
 import ProductCard from '../components/ProductCard.vue';
 import AppButton from '../components/UI/AppButton.vue';
 import AppInput from '../components/UI/AppInput.vue';
+
+const products = ref([]); // Пустой массив для товаров
+
+// При загрузке страницы делаем запрос
+onMounted(async () => {
+  try {
+    const response = await api.get('home.json');
+    products.value = response.data; // Записываем полученные данные
+  } catch (error) {
+    console.error('Ошибка при получении товаров:', error);
+  }
+});
 </script>
 
 

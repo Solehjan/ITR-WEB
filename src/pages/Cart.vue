@@ -1,3 +1,21 @@
+<script setup>
+import { ref, onMounted } from 'vue';
+import api from '../api/index.js'; // Подключаем наш axios
+
+// Создаем переменную для хранения товаров корзины
+const cartItems = ref([]);
+
+// Делаем запрос к cart.json при загрузке страницы
+onMounted(async () => {
+  try {
+    const response = await api.get('cart.json');
+    cartItems.value = response.data; // Сохраняем полученные данные
+  } catch (error) {
+    console.error('Ошибка при загрузке корзины:', error);
+  }
+});
+</script>
+
 <template>
   <main class="cart-page">
     <section class="page-header">
@@ -6,18 +24,18 @@
 
     <section class="cart-container">
       <div class="cart-items">
-        <div class="cart-item" v-for="i in 2" :key="i">
+        
+        <div class="cart-item" v-for="item in cartItems" :key="item.id">
           <div class="cart-item__img-placeholder">Фото</div>
           <div class="cart-item__info">
-            <h3 class="cart-item__title">MANGO PEOPLE T-SHIRT</h3>
-            <p>Price: <span class="cart-item__highlight">$300</span></p>
-            <p>Color: Red</p>
-            <p>Size: Xl</p>
-            <p>Quantity: <input type="number" value="1" class="cart-item__qty"></p>
+            <h3 class="cart-item__title">{{ item.title }}</h3>
+            <p>Price: <span class="cart-item__highlight">${{ item.price }}</span></p>
+            <p>Color: {{ item.color }}</p>
+            <p>Size: {{ item.size }}</p>
+            <p>Quantity: <input type="number" :value="item.qty" class="cart-item__qty"></p>
           </div>
           <button class="cart-item__remove">✖</button>
         </div>
-
         <div class="cart-actions">
           <button class="cart-actions__btn">CLEAR SHOPPING CART</button>
           <button class="cart-actions__btn">CONTINUE SHOPPING</button>
@@ -25,7 +43,7 @@
       </div>
 
       <div class="cart-checkout">
-        <form class="checkout-form">
+        <form class="checkout-form" @submit.prevent>
           <h3 class="checkout-form__title">SHIPPING ADRESS</h3>
           <input type="text" placeholder="City" class="checkout-form__input">
           <input type="text" placeholder="State" class="checkout-form__input">
@@ -45,6 +63,7 @@
 </template>
 
 <style lang="scss" scoped>
+/* Твои стили остаются абсолютно без изменений, я их не трогал */
 .page-header {
   background-color: #f8f3f4;
   padding: 60px 5%;
@@ -60,7 +79,7 @@
 }
 
 .cart-items {
-  flex: 1; /* Занимает доступное пространство */
+  flex: 1;
 }
 
 .cart-item {
@@ -134,7 +153,6 @@
   &__btn { width: 100%; padding: 16px; background: #f16d7f; color: #fff; border: none; font-weight: 300; cursor: pointer; }
 }
 
-/* Адаптив для Корзины */
 @media (max-width: 1599px) {
   .cart-container { flex-direction: column; gap: 64px; }
   .cart-checkout { width: 100%; flex-direction: row; justify-content: space-between; }

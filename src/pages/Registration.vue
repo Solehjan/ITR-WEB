@@ -27,16 +27,29 @@
         <h3 class="reg-perks__title">LOYALTY HAS ITS PERKS</h3>
         <p class="reg-perks__text">Get in on the loyalty program where you can earn points and unlock serious perks. Starting with these as soon as you join:</p>
         <ul class="reg-perks__list">
-          <li>✓ 15% off welcome offer</li>
-          <li>✓ Free shipping, returns and exchanges on all orders</li>
-          <li>✓ $10 off a purchase on your birthday</li>
-          <li>✓ Early access to products</li>
-          <li>✓ Exclusive offers & rewards</li>
+          <li v-for="(perk, index) in perks" :key="index">✓ {{ perk }}</li>
         </ul>
       </div>
     </section>
   </main>
 </template>
+
+<script setup>
+import { ref, onMounted } from 'vue';
+import api from '../api/index.js';
+
+const perks = ref([]);
+
+onMounted(async () => {
+  try {
+    const response = await api.get('registration.json');
+    perks.value = response.data;
+  } catch (error) {
+    console.error(error);
+  }
+});
+</script>
+
 
 <style lang="scss" scoped>
 .page-header {

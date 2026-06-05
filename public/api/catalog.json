@@ -1,0 +1,5 @@
+[
+  { "id": 4, "title": "RED DRESS", "desc": "Beautiful red dress for evening.", "price": 120.00 },
+  { "id": 5, "title": "BLUE JEANS", "desc": "Classic straight fit denim.", "price": 45.00 },
+  { "id": 6, "title": "BLACK JACKET", "desc": "Warm autumn jacket.", "price": 80.00 }
+]

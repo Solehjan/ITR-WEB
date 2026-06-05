@@ -8,18 +8,32 @@
     </section>
 
     <section class="catalog-grid">
-      <ProductCard title="ELLERY X M'O CAPSULE" desc="Known for her sculptural takes..." :price="52.00" />
-      <ProductCard title="ELLERY X M'O CAPSULE" desc="Known for her sculptural takes..." :price="52.00" />
-      <ProductCard title="ELLERY X M'O CAPSULE" desc="Known for her sculptural takes..." :price="52.00" />
-      <ProductCard title="ELLERY X M'O CAPSULE" desc="Known for her sculptural takes..." :price="52.00" />
-      <ProductCard title="ELLERY X M'O CAPSULE" desc="Known for her sculptural takes..." :price="52.00" />
-      <ProductCard title="ELLERY X M'O CAPSULE" desc="Known for her sculptural takes..." :price="52.00" />
+      <ProductCard 
+        v-for="item in products" 
+        :key="item.id"
+        :title="item.title" 
+        :desc="item.desc" 
+        :price="item.price" 
+      />
     </section>
   </main>
 </template>
 
 <script setup>
-import ProductCard from '../components/ProductCard.vue'
+import { ref, onMounted } from 'vue';
+import api from '../api/index.js';
+import ProductCard from '../components/ProductCard.vue';
+
+const products = ref([]);
+
+onMounted(async () => {
+  try {
+    const response = await api.get('catalog.json');
+    products.value = response.data;
+  } catch (error) {
+    console.error(error);
+  }
+});
 </script>
 
 <style lang="scss" scoped>

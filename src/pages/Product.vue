@@ -5,13 +5,11 @@
     </section>
 
     <section class="product-info-wrapper">
-      <div class="product-info">
-        <h3 class="product-info__collection">WOMEN COLLECTION</h3>
-        <h2 class="product-info__title">MOSCHINO CHEAP AND CHIC</h2>
-        <p class="product-info__desc">
-          Compellingly embrace empowered e-business after user friendly intellectual capital. Interactively actualize front-end processes with effective convergence.
-        </p>
-        <p class="product-info__price">$561</p>
+      <div class="product-info" v-if="productInfo">
+        <h3 class="product-info__collection">{{ productInfo.collection }}</h3>
+        <h2 class="product-info__title">{{ productInfo.title }}</h2>
+        <p class="product-info__desc">{{ productInfo.desc }}</p>
+        <p class="product-info__price">${{ productInfo.price }}</p>
         
         <div class="product-info__divider"></div>
 
@@ -24,7 +22,20 @@
 </template>
 
 <script setup>
-import AppButton from '../components/UI/AppButton.vue'
+import { ref, onMounted } from 'vue';
+import api from '../api/index.js';
+import AppButton from '../components/UI/AppButton.vue';
+
+const productInfo = ref(null);
+
+onMounted(async () => {
+  try {
+    const response = await api.get('product.json');
+    productInfo.value = response.data;
+  } catch (error) {
+    console.error(error);
+  }
+});
 </script>
 
 <style lang="scss" scoped>
